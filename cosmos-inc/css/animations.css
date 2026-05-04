@@ -1,0 +1,78 @@
+/* css/animations.css */
+
+/* Planet ring orbit */
+@keyframes ring-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.planet-ring {
+  animation: ring-spin 8s linear infinite;
+}
+
+/* Float number on click */
+@keyframes float-up {
+  0%   { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-80px) scale(1.25); }
+}
+
+.float-num {
+  animation: float-up 0.95s ease-out forwards;
+}
+
+/* Event pulse glow */
+@keyframes event-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(124,58,237,0.15); }
+  50%       { box-shadow: 0 0 22px rgba(124,58,237,0.3); }
+}
+
+.event-banner { animation: event-pulse 3s ease-in-out infinite; }
+
+/* Notification dot pulse */
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.35); }
+}
+
+/* Can-buy shimmer */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Star twinkle handled in JS */
+
+/* Planet btn press ripple */
+@keyframes ripple {
+  0%   { transform: scale(0); opacity: 0.5; }
+  100% { transform: scale(4); opacity: 0; }
+}
+
+.ripple-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(79,142,247,0.3);
+  width: 40px;
+  height: 40px;
+  pointer-events: none;
+  animation: ripple 0.5s ease-out forwards;
+}
+
+/* Page load reveal */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.tab-section {
+  animation: fade-in-up 0.25s ease both;
+}
+
+/* Level up flash */
+@keyframes level-flash {
+  0%   { background: rgba(79,142,247,0); }
+  30%  { background: rgba(79,142,247,0.15); }
+  100% { background: rgba(79,142,247,0); }
+}
+
+.level-flash { animation: level-flash 0.6s ease; }

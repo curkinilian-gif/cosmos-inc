@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#080b14">
+  <title>🛸 Cosmos Inc.</title>
+
+  <!-- Telegram Web App SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <canvas id="stars-canvas"></canvas>
+
+  <!-- Offline reward modal -->
+  <div class="modal-overlay hidden" id="offline-modal">
+    <div class="modal">
+      <div class="modal-icon">🌙</div>
+      <div class="modal-title">Пока ты отсутствовал...</div>
+      <div class="modal-desc">Твой флот работал без остановки и добыл:</div>
+      <div class="modal-reward" id="offline-reward-val">+0 ⭐</div>
+      <button class="modal-btn" id="offline-collect-btn">Забрать награду!</button>
+    </div>
+  </div>
+
+  <div class="app" id="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-logo">COSMOS INC</div>
+      <div class="header-credits">
+        <span class="credits-icon">⭐</span>
+        <span class="credits-value" id="credits-display">0</span>
+      </div>
+      <div class="header-level" id="level-display">Ур. 1</div>
+    </header>
+
+    <!-- XP bar -->
+    <div class="xp-bar-wrap">
+      <div class="xp-bar-header">
+        <span id="xp-label">Опыт: 0 / 100</span>
+        <span id="planet-label">🌍 Земля</span>
+      </div>
+      <div class="xp-bar">
+        <div class="xp-bar-fill" id="xp-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <nav class="tabs" id="tabs-nav">
+      <button class="tab-btn active" data-tab="main">🚀 Полёт</button>
+      <button class="tab-btn" data-tab="upgrades">⚡ Апгрейды</button>
+      <button class="tab-btn" data-tab="planets">🪐 Планеты</button>
+      <button class="tab-btn" data-tab="tech">🔬 Технологии</button>
+      <button class="tab-btn" data-tab="social">🤝 Альянс</button>
+    </nav>
+
+    <!-- TAB: Main -->
+    <section id="tab-main" class="tab-section">
+      <div class="click-section">
+        <div class="planet-wrap">
+          <div class="planet-ring" id="planet-ring"></div>
+          <button class="planet-btn" id="main-planet-btn">
+            <span id="planet-display">🌍</span>
+          </button>
+        </div>
+        <div class="click-label">Нажми для запуска ракеты</div>
+        <div class="per-click">+<span id="per-click-val">1</span> ⭐ за клик</div>
+        <div class="passive-income">⚡ <span id="passive-val">0</span> ⭐/сек пассивно</div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon">🚀</div>
+          <div class="stat-val" id="stat-launches">0</div>
+          <div class="stat-lbl">Запусков</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-val" id="stat-total">0</div>
+          <div class="stat-lbl">Всего добыто</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-val" id="stat-rank">#1</div>
+          <div class="stat-lbl">Рейтинг</div>
+        </div>
+      </div>
+
+      <div class="section" id="events-section">
+        <div class="section-title">Активные события</div>
+        <div id="events-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB: Upgrades -->
+    <section id="tab-upgrades" class="tab-section hidden">
+      <div class="section">
+        <div class="section-title">Улучшения корабля</div>
+        <div id="upgrades-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB: Planets -->
+    <section id="tab-planets" class="tab-section hidden">
+      <div class="section">
+        <div class="section-title">Освоение солнечной системы</div>
+        <div id="planets-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB: Tech -->
+    <section id="tab-tech" class="tab-section hidden">
+      <div class="section">
+        <div class="section-title">Дерево технологий</div>
+        <div id="tech-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB: Social -->
+    <section id="tab-social" class="tab-section hidden">
+      <div class="section">
+        <div class="section-title">Рейтинг игроков</div>
+        <div id="leaderboard-list"></div>
+        <div style="margin-top:20px">
+          <div class="section-title">Галактические альянсы</div>
+          <div class="alliance-card">
+            <div class="alliance-icon">🤝</div>
+            <div class="alliance-title">Присоединиться к альянсу</div>
+            <div class="alliance-desc">Объединяйся с друзьями, стройте галактическую империю вместе и получайте бонусы!</div>
+            <button class="alliance-btn" id="join-alliance-btn">Найти альянс</button>
+          </div>
+          <div class="alliance-card">
+            <div class="alliance-icon">🌟</div>
+            <div class="alliance-title">Создать альянс</div>
+            <div class="alliance-desc">Стань лидером и пригласи друзей из Telegram в свою корпорацию!</div>
+            <button class="alliance-btn" id="create-alliance-btn">Создать</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- .app -->
+
+  <!-- Toast container -->
+  <div id="toast-container"></div>
+
+  <!-- Scripts (order matters) -->
+  <script src="js/config.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/stars.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
